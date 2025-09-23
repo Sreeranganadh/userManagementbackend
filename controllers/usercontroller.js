@@ -1,22 +1,9 @@
 const User = require("../models/UserModel");
 
-// GET /users?page=1&limit=10
 exports.getAllUsers = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const skip = (page - 1) * limit;
-
-    // Optional: Add filter/search here if needed
-    const users = await User.find().skip(skip).limit(limit);
-    const total = await User.countDocuments();
-
-    res.status(200).json({
-      users,
-      total,
-      page,
-      totalPages: Math.ceil(total / limit)
-    });
+    const users = await User.find();
+    res.status(200).json(users);
   } catch (error) {
     res.status(500).json({
       message: error.message,
