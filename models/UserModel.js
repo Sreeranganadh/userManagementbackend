@@ -5,18 +5,23 @@ const UserSchema = mongoose.Schema({
     type: String,
     required: true,
     minLength: 3,
+    index: true // Add index for faster search/sort
   },
   lname: {
     type: String,
     required: true,
+    index: true
   },
   email: {
     type: String,
     required: true,
+    index: true,
+    unique: true
   },
   department: {
     type: String,
     required: true,
+    index: true
   },
 });
 
