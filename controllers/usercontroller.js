@@ -1,28 +1,9 @@
 const User = require("../models/UserModel");
 
-// GET /users?page=1&limit=10&fname=...&lname=...&email=...&department=...
 exports.getAllUsers = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const skip = (page - 1) * limit;
-
-    // Build filter object from query params
-    const filter = {};
-    if (req.query.fname) filter.fname = { $regex: req.query.fname, $options: 'i' };
-    if (req.query.lname) filter.lname = { $regex: req.query.lname, $options: 'i' };
-    if (req.query.email) filter.email = { $regex: req.query.email, $options: 'i' };
-    if (req.query.department) filter.department = { $regex: req.query.department, $options: 'i' };
-
-    const users = await User.find(filter).skip(skip).limit(limit);
-    const total = await User.countDocuments(filter);
-
-    res.status(200).json({
-      users,
-      total,
-      page,
-      totalPages: Math.ceil(total / limit)
-    });
+    const users = await User.find();
+    res.status(200).json(users);
   } catch (error) {
     res.status(500).json({
       message: error.message,
